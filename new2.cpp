@@ -6,7 +6,7 @@
 
 using namespace std;
 
-void printNum(const vector<int>& numbers) {
+void prints(const vector<int>& numbers) {
     for (int number : numbers) {
         cout << number << " ";
     }
