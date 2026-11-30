@@ -1,0 +1,50 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+#include <iomanip>
+
+using namespace std;
+
+void printNumbers(const vector<int>& numbers) {
+    for (int number : numbers) {
+        cout << number << " ";
+    }
+    cout << endl;
+}
+
+int countEven(const vector<int>& numbers) {
+    int count = 0;
+    for (int number : numbers) {
+        if (number % 2 == 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+double average(const vector<int>& numbers) {
+    if (numbers.empty()) {
+        return 0.0;
+    }
+    int sum = accumulate(numbers.begin(), numbers.end(), 0);
+    return static_cast<double>(sum) / numbers.size();
+}
+
+int main() {
+    vector<int> numbers = {42, 15, 8, 23, 4, 19, 32};
+
+    cout << "Original array: ";
+    printNumbers(numbers);
+
+    sort(numbers.begin(), numbers.end());
+    cout << "Sorted array: ";
+    printNumbers(numbers);
+
+    cout << "Minimum: " << numbers.front() << endl;
+    cout << "Maximum: " << numbers.back() << endl;
+    cout << "Even numbers: " << countEven(numbers) << endl;
+    cout << fixed << setprecision(2);
+    cout << "Average: " << average(numbers) << endl;
+    return 0;
+}
